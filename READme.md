@@ -44,6 +44,7 @@ I linked my local repository to a remote one on Github using `git remote add ori
 
 <img width="622" height="386" alt="Screenshot 2026-07-28 133021" src="https://github.com/user-attachments/assets/26bc2a97-ee77-4c21-b0fc-4e95a84cc6c1" />
 
+## Cloning
 I demonstrated creating a copy of an existing repository on github using `git clone`.
 
 <img width="499" height="149" alt="Screenshot 2026-07-28 133849" src="https://github.com/user-attachments/assets/8d5074c0-8c3e-4145-9941-1451224ad7ba" />
