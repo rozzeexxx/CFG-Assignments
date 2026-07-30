@@ -5,9 +5,8 @@ I'm Roselle, I've been working on Python foundations on and off since I had a **
 
 I've been utilising AI to help make a cosy game step by step, but this is *unfinished for now* - I'm struggling with the scope to this as I got greedy and added too many features. I've simplified this but will pick this up again once I have focused on work and upskilling in other areas like Cybersecurity
 
-# Week 1, Day 1
-## Setting up Git and Github
-
+# Week 1, Assignment 1
+## Tasks
 <ins>Demonstrate these commands in a file:</ins>
 ```
 Checking the status
@@ -17,10 +16,12 @@ Adding commits with meaningful messages
 Opening a pull request
 Merging and deploying to main branch
 ```
+## Configuring my identity
 Firstly I configured Git with my username and email, however came across an error `fatal: not in a git directory`. I ran `git-config -l --show-origin` to show the origin and quickly realised it was because my Github account was created with my other email, so I correctly configured my identity with the right email after. Then I checked the configuration with `git config --list`.
 
 <img width="639" height="795" alt="Screenshot 2026-07-28 125934" src="https://github.com/user-attachments/assets/56322c14-8f95-4856-aaad-912e6a2d9a8b" />
 
+# Git workflow
 Once that was done I created an empty repository in the folder using `git init` and checked the status using `git status` where I came across some warnings.
 
 <img width="546" height="426" alt="Screenshot 2026-07-28 130011" src="https://github.com/user-attachments/assets/66af888d-2527-4569-bf5a-5a8ee740cfd5" />
@@ -61,3 +62,19 @@ I then committed the change to the remote repository on Github using `git commit
 <img width="734" height="292" alt="Screenshot 2026-07-28 163131" src="https://github.com/user-attachments/assets/fee5a4da-a8ad-40b1-8256-880849a95cc5" />
 
 On Github I compared the changes myself, accepted the change, and merged it.
+
+## Adding .gitignore and requirements.txt
+
+I demonstrated this on the feature-branch and created the files using `touch`.
+<img width="517" height="139" alt="Screenshot 2026-07-28 202958" src="https://github.com/user-attachments/assets/9387f14a-da3f-4d8b-921d-67ebfb8bf538" />
+
+I then used `git add` to add them to the staging area, and committed them. I didn't get screenshots but below I showed the log for the branch confirming this.
+
+<img width="513" height="91" alt="Screenshot 2026-07-30 200753" src="https://github.com/user-attachments/assets/d0aa0479-b57e-445d-8bb5-d2747281cd6b" />
+
+Lastly, I pushed it to my remote repo. Then compared the change and pulled it on Github to merge it with the master branch.
+
+<img width="461" height="167" alt="Screenshot 2026-07-30 200819" src="https://github.com/user-attachments/assets/f665763a-1e93-4f40-ba38-cbf2db18d193" />
+
+.gitignore is used to place untracked files for Git to ignore. Requirements.txt is used to list all the dependencies for the project, this is empty for mine.
+
