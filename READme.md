@@ -3,7 +3,7 @@
 
 I'm Roselle, I've been working on Python foundations on and off since I had a **little girl**. I was thinking of ways forward for our future and fell in love with the weird and wonderful world of tech.
 
-I've been utilising AI to help make a cosy game step by step, but this is *unfinished for now* while I focused on work and upskilling in other areas like Cybersecurity
+I've been utilising AI to help make a cosy game step by step, but this is *unfinished for now* - I'm struggling with the scope to this as I got greedy and added too many features. I've simplified this but will pick this up again once I have focused on work and upskilling in other areas like Cybersecurity
 
 # Week 1, Day 1
 ## Setting up Git and Github
