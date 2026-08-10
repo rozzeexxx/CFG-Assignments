@@ -10,14 +10,16 @@ import requests
 
 # Introduction and pokemon assignment
 starter_pokemon = ["Snivy", "Tepig", "Oshawott"]
-print("Welcome! ... Who are you again?")
+print("Welcome! ... Who are you again?\n")
 player_name = input("My name is ")
-print(f"Nice thanks, sorry {player_name.title()} it's been a long day. I've just got in a few new beautiful babies that need a home. Interested?")
-print("These are the crazies, who would you like to take home?")
+# String slicing
+sliced_name = player_name[:2]
+print(f"\nNice thanks {sliced_name.title()}... sorry, {player_name.title()}. It's been a long day. I've just got in a few new beautiful babies that need a home. Interested?\n")
+print("These are the crazies, who would you like to take home?\n")
 player_pokemon = input("Snivy, Tepig and Oshawott: ")
 if player_pokemon.title() not in starter_pokemon:
-    player_pokemon = input("That is not one of the options, can you try again? ")
-print(f"Great choice, you will have a great time with {player_pokemon.title()}. They're a loveable one, make sure to play with them and feed them lots to evolve them quick.")
+    player_pokemon = input("\nThat is not one of the options, can you try again? ")
+print(f"\nGreat choice, you will have a great time with {player_pokemon.title()}. They're a loveable one, make sure to play with them and feed them lots to evolve them quick.")
 
 player_pokemon = player_pokemon.lower()
 
@@ -52,7 +54,8 @@ def list_evolutions(player_pokemon):
         #If statement here to make sure the loop breaks when there is no more evolutions
         if not position["evolves_to"]:
             break
-        #This makes sure the position is now the next evolution, so when the loop repeats the next evolution is added to the list.
+        #This makes sure the position is now pointing to the next evolution, so when the loop repeats the next evolution is added to the list.
+        #"evolves_to" is a list and within this list contains the next chain of evolution, so to get to the next evolution I used [0].
         position = position["evolves_to"][0]
     return evolution_list
 
@@ -87,11 +90,11 @@ def experience_bar():
         if XP >= 15:
             can_evolve = True
     else:
-        print(f"{player_pokemon} is fully evolved.")
+        print(f"\n{player_pokemon.title()} is fully evolved.\n")
         can_evolve = False
 
     if can_evolve:
-        print(f"{player_pokemon.title()} is ready to evolve! Are you lucky?\n...")
+        print(f"\n{player_pokemon.title()} is ready to evolve! Are you lucky?\n...")
         if luck() == "lucky":
             print("Lucky!")
             EVOLUTION_STAGE += 1
@@ -101,46 +104,56 @@ def experience_bar():
         else:
             print("Unlucky. Maybe next time.")
 
-        
-
-
 def playing():
     """Player plays with their pokemon, this adds experience to XP."""
     global XP
-    print(f"You play with {player_pokemon.title()}. {player_pokemon.title()} feels happy and strong.")
+    print(f"\nYou play with {player_pokemon.title()}. {player_pokemon.title()} feels happy and strong.")
     XP += 5
     experience_bar()
 
 def feeding():
     global XP
     """Player can feed their pokemon berries, and a small amount of experience is added."""
-    print(f"You've fed {player_pokemon.title()} a berry. They are satisfied and full.")
+    print(f"\nYou've fed {player_pokemon.title()} a berry. They are satisfied and full.")
     XP += 4
     experience_bar()
 
 def resting():
     """This will increase the day by 1."""
+    print(f"\nYou and {player_pokemon.title()} snooze until the next day.")
     global DAY
     DAY += 1
 
 
 # main loop
 while True:
-    print(f"Day {DAY}")
-    activity = input(f"What would you like to do with {player_pokemon.title()} today? \nPlay, Feed, Rest or Quit: ").strip().lower()
+
+    #I need to create a condition if the player_pokemon is on the last stage of evolution it should exit this game loop.
+    last_evolution = list_of_evolutions[-1]
+    if player_pokemon == last_evolution:
+        print(f"\nWell done {player_name.title()}, you have successfully evolved your pokemon! {player_pokemon.title()} has grown quickly in your reliable hands\n")
+        break
+
+    print(f"\nDay {DAY}\n")
+    activity = input(f"What would you like to do with {player_pokemon.title()} today? \n\nPlay, Feed, Rest or Quit: ").strip().lower()
 
     if activity == "play":
         playing()
+        print(f"\n{player_pokemon.title()} feels tired after playing.")
+        resting()
 
     elif activity == "feed":
         feeding()
+        print(f"\n{player_pokemon.title()} feels sleepy after eating.")
+        resting()
 
     elif activity == "rest":
+        print("\nYou and your pokemon decide you're too sleepy to do anything today.")
         resting()
 
     elif activity == "quit":
-        print("Good bye for now, your progress will not be saved.")
+        print("\nGood bye for now, your progress will not be saved.\n")
         break
 
     else:
-        print("Have another think.")
+        print("\nHave another think.\n")
