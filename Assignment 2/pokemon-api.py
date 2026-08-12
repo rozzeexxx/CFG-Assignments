@@ -2,7 +2,7 @@
 They will be able to choose from one activity during the day before they rest for the night. They can play with it, or feed it berries.
 These activites build XP in their XP bar, once full the player can evolve their pokemon. If lucky, the pokemon can evolve."""
 
-# Modules needed
+# Modules needed, random is built in but requests will need to be installed in the terminal using 'pip install requests'
 import random
 import requests
 
@@ -38,7 +38,9 @@ def fetch_pokemon_evolution(player_pokemon):
             url = f"https://pokeapi.co/api/v2/pokemon-species/{player_pokemon}/"
             response = requests.get(url)
             # Check if request was a success and convert to json, if not a success it will print an error message and try again until it's successful.
+            # Adapted from BroCode. Youtube - Request API data using Python in 8 minutes!
             if not response.status_code == 200:
+                # Adapted from revised code during CFG practise
                 raise BadRequest(f"Failed to retrieve data {response.status_code}, will retry.")
         except BadRequest as error:
             print(error)
