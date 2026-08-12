@@ -1,29 +1,31 @@
 """This project will let the user choose from a set few starter pokemon.
-They will be able to choose from a few activities during the day before they rest for the night.
-They can play with it, or feed it berries.
-These activites build XP in their XP bar, once full the player can evolve their pokemon. If lucky, the player can get the item required to evolve."""
+They will be able to choose from one activity during the day before they rest for the night. They can play with it, or feed it berries.
+These activites build XP in their XP bar, once full the player can evolve their pokemon. If lucky, the pokemon can evolve."""
 
 # Modules needed
 import random
-import json
 import requests
 
 # Introduction and pokemon assignment
 starter_pokemon = ["Snivy", "Tepig", "Oshawott"]
-print("Welcome! ... Who are you again?\n")
-player_name = input("My name is ")
+print("Welcome! ... Who are you again?")
+player_name = input("\nMy name is ")
+# Making sure player enters a valid name
+while not player_name.isalpha():
+    print("\nYour name should only contain letters.")
+    player_name = input("\nMy name is ")
+
 # String slicing
 sliced_name = player_name[:2]
 print(f"\nNice thanks {sliced_name.title()}... sorry, {player_name.title()}. It's been a long day. I've just got in a few new beautiful babies that need a home. Interested?\n")
 print("These are the crazies, who would you like to take home?\n")
 player_pokemon = input("Snivy, Tepig and Oshawott: ")
-if player_pokemon.title() not in starter_pokemon:
+# Making sure player picks a valid pokemon
+while player_pokemon.title() not in starter_pokemon:
     player_pokemon = input("\nThat is not one of the options, can you try again? ")
 print(f"\nGreat choice, you will have a great time with {player_pokemon.title()}. They're a loveable one, make sure to play with them and feed them lots to evolve them quick.")
 
 player_pokemon = player_pokemon.lower()
-
-# I will need a function that uses the API to call a pokemon evolution stage, abilities, and item required for evolution
 
 # This function calls data on a named pokemon
 def fetch_pokemon_evolution(player_pokemon):
