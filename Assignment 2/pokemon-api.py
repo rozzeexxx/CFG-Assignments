@@ -101,10 +101,10 @@ def experience_bar():
     global can_evolve
     global player_pokemon
     if EVOLUTION_STAGE == 0:
-        if XP >= 10:
+        if XP >= 15:
             can_evolve = True
     elif EVOLUTION_STAGE == 1:
-        if XP >= 15:
+        if XP >= 30:
             can_evolve = True
     else:
         print(f"\n{player_pokemon.title()} is fully evolved.\n")
@@ -116,8 +116,10 @@ def experience_bar():
             print("Lucky!")
             EVOLUTION_STAGE += 1
             player_pokemon = list_of_evolutions[EVOLUTION_STAGE]
+            XP = 0
+            can_evolve = False
             print(f"Your pokemon has evolved to {player_pokemon.title()}!")
-            # then reassign player_pokemon to next evolution stage name.
+            # then reassign player_pokemon to next evolution stage name, resets XP bar to 0, and reassigns can_evolve to False
         else:
             print("Unlucky. Maybe next time.")
 
