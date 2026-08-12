@@ -27,22 +27,37 @@ print(f"\nGreat choice, you will have a great time with {player_pokemon.title()}
 
 player_pokemon = player_pokemon.lower()
 
-# This function calls data on a named pokemon
+#Created my own exception for a bad response request when calling API
+class BadRequest(Exception):
+    pass
+
+# This function calls data on a named pokemon, if the api call has a bad response code it will loop to try again
 def fetch_pokemon_evolution(player_pokemon):
-    url = f"https://pokeapi.co/api/v2/pokemon-species/{player_pokemon}/"
-    response = requests.get(url)
-    # Check if request was a success and convert to json
-    if response.status_code == 200:
-        pokemon_data = response.json()
-        # Get the evolution chain url from this species endpoint
-        evolution_url = pokemon_data["evolution_chain"]["url"]
-        evolution_response = requests.get(evolution_url)
-        if evolution_response.status_code == 200:
-            return evolution_response.json()
+    while True:
+        try:
+            url = f"https://pokeapi.co/api/v2/pokemon-species/{player_pokemon}/"
+            response = requests.get(url)
+            # Check if request was a success and convert to json, if not a success it will print an error message and try again until it's successful.
+            if not response.status_code == 200:
+                raise BadRequest(f"Failed to retrieve data {response.status_code}, will retry.")
+        except BadRequest as error:
+            print(error)
+
         else:
-            print(f"Failed to retrieve data {evolution_response.status_code}")
-    else:
-        print(f"Failed to retrieve data {response.status_code}")
+            pokemon_data = response.json()
+            # Get the evolution chain url from this species endpoint
+            evolution_url = pokemon_data["evolution_chain"]["url"]
+            while True:
+                try:
+                    evolution_response = requests.get(evolution_url)
+                    if not evolution_response.status_code == 200:
+                        raise BadRequest(f"Failed to retrieve data {evolution_response.status_code}, will retry.")
+                except BadRequest as error:
+                    print(error)
+                else:
+                    return evolution_response.json()
+                    
+            
 
 # This function uses the data from the previous function and puts just the evolution stages into a list
 def list_evolutions(player_pokemon):
