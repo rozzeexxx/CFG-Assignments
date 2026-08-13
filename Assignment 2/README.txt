@@ -12,6 +12,7 @@ After successfully evolving the Pokemon to the last evolution, the programme wil
 imports needed:
 random
 requests - this will need to be installed in the terminal using pip install requests
+pprint - this is used to store the json response in a file in a nice readable format
 
 API used to retrieve Pokemon evolution data- 'Pokéapi' - https://pokeapi.co/ No API key needed.
 

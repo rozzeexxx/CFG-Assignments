@@ -5,6 +5,7 @@ These activites build XP in their XP bar, once full the player can evolve their 
 # Modules needed, random is built in but requests will need to be installed in the terminal using 'pip install requests'
 import random
 import requests
+import pprint
 
 # Introduction and pokemon assignment
 starter_pokemon = ["Snivy", "Tepig", "Oshawott"]
@@ -46,6 +47,9 @@ def fetch_pokemon_evolution(player_pokemon):
             print(error)
 
         else:
+            with open("pokemon-species.txt", "w") as file:
+                #using pprint.pformat to format the json in readable format as a string to store in a file
+                file.write(pprint.pformat(response.json()))
             pokemon_data = response.json()
             # Get the evolution chain url from this species endpoint
             evolution_url = pokemon_data["evolution_chain"]["url"]
@@ -57,6 +61,8 @@ def fetch_pokemon_evolution(player_pokemon):
                 except BadRequest as error:
                     print(error)
                 else:
+                    with open("pokemon-evolution.txt", "w") as file:
+                        file.write(pprint.pformat(evolution_response.json()))
                     return evolution_response.json()
                     
             
