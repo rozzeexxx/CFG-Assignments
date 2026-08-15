@@ -1,7 +1,7 @@
 # Cozy Pokemon Evolve game
 
 ## Description
-This project is written in Python and lets the user choose between 3 Pokemon **(Snivy, Tepig and Oshawott)**. The aim is to evolve their Pokemon to the maximum evolution.
+This project is written in Python and lets the user choose between 3 starter Pokemon **(Snivy, Tepig and Oshawott)**. The aim is to evolve their Pokemon to the maximum evolution.
 
 ### How to evolve
 They can evolve through playing and feeding which add experience to the XP bar. It uses a day counter so after completing an activity the user will rest for the night and can choose an activity the next day. Once the XP bar has met a certain threshold, depending on the user's luck the Pokemon will evolve, *if not* they will have to try again after the next activity.
