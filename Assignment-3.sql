@@ -146,8 +146,75 @@ GROUP BY DATE_FORMAT(transaction_time, '%M %Y'), merchant_category; */
 
 CALL total_spent_category_monthly(3);
 
--- Next things I want to add, spending limit table.
--- And I want to join the tables of transactions and spending limit per customer so it's an easy comparison
+-- I want to join the tables of transactions and spending limit per customer so it's an easy comparison of what they've spent vs budgeted
+/* Th below shows the full tables combined, but I only want to display necessary information.
+ 
+SELECT * FROM transactions INNER JOIN spending_limits
+ON spending_limits.customer_id = transactions.customer_id; */
 
+SELECT transaction_id, transaction_time, merchant_name, a.merchant_category, transaction_amount, spending_limit
+FROM transactions AS a INNER JOIN spending_limits AS b
+ON b.customer_id = a.customer_id
+WHERE a.customer_id = 1;
+
+-- running the above it looks like he has a spending limit of £94.50 for Shopping when he shouldn't have any.
+-- saving
+COMMIT;
+
+-- updated constraint to allow null values
+ALTER TABLE spending_limits
+MODIFY COLUMN spending_limit DECIMAL(10,2) NULL;
+
+-- it's still showing £94.50 as the spending limit in this joined table, but not when I select all spending limits for cmr 1 so it's a problem with my join.
+
+-- experimented with the left join and using clause adapted from MySQL manual and it shows null as it should do.
+SELECT * FROM transactions LEFT JOIN spending_limits USING (merchant_category, customer_id)
+WHERE customer_id = 1
+ORDER BY transaction_time DESC;
+/*
+-- I need to get it to show me the monthly payments not just all of them! I'm putting this in a procedure so i can pass arguments.
+SELECT * FROM transactions LEFT JOIN spending_limits USING (merchant_category, customer_id)
+WHERE customer_id = id AND WHERE transaction_time BETWEEN (chosen_month) AND LAST_DAY(chosen_month)
+ORDER BY transaction_time DESC;
+
+CALL monthly_spend_vs_limits(1, '2026-03-01');
+
+-- experimenting with period_add
+SELECT * FROM transactions LEFT JOIN spending_limits USING (merchant_category, customer_id)
+WHERE customer_id = 1 AND EXTRACT(YEAR_MONTH FROM transaction_time) BETWEEN 202603 AND PERIOD_ADD(202603,1)
+ORDER BY transaction_time DESC;
+*/
+-- adding two payments to check edge cases for payments around the last day of month
+INSERT INTO transactions (customer_id, merchant_category, merchant_name, transaction_amount, transaction_time) VALUES
+(1, 'Transport', 'Bluestar bus', 4.50, '2026-03-31 23:59'),
+(1, 'Eating out', 'Costa', 12.00, '2026-04-01 00:00'),
+(1, 'Eating out', 'Greggs', 1.80, '2026-04-01 00:01');
+
+-- the monthly_spend_vs_limits procedure doesn't include the bluestar bus payment on the 31st.
+-- the period_add code includes payments from the next month.
+-- I'm trying to avoid having to manually type out the full date range because I feel it's a bit tedious from a user perspective
+/*
+-- experimenting with date_add, this works but it includes the payment at midnight so technically this should fall into the next month. I tried to add date_sub but it didn't recognise it.
+SELECT * FROM transactions LEFT JOIN spending_limits USING (merchant_category, customer_id)
+WHERE customer_id = 1 AND transaction_time BETWEEN '2026-03-01' AND DATE_SUB(DATE_ADD('2026-03-01', INTERVAL 1 MONTH), INTERVAL -0.000001 MICROSECOND)
+ORDER BY transaction_time DESC;
+*/
+-- realised I could have kept it simple and done the below using comparison operators!
+SELECT * FROM transactions LEFT JOIN spending_limits USING (merchant_category, customer_id)
+WHERE customer_id = 1 AND transaction_time >= '2026-03-01' AND transaction_time < DATE_ADD('2026-03-01', INTERVAL 1 MONTH)
+ORDER BY transaction_time DESC;
+
+-- I would finally like to group them by merchant_category and display the total_amount per month against the spending limit.
+SELECT tra.merchant_category, sum(transaction_amount), spending_limit
+FROM transactions AS tra LEFT JOIN spending_limits AS spelim USING (merchant_category, customer_id)
+WHERE customer_id = 1 AND transaction_time >= '2026-03-01' AND transaction_time < DATE_ADD('2026-03-01', INTERVAL 1 MONTH)
+GROUP BY tra.merchant_category, spelim.spending_limit;
+
+/* Next I want to put the above in a function so I can easily get any month's spent for each customer vs spending_limit per category
+ * I also need to delete some data so Angelina will soon be closing her account and she doesn't want us to keep her data.
+ * I will add the ON DELETE CASCADE constraints to the customer_id column for all tables.
+ * 
+ * Double check I've met all requirements for assignment, I believe I will at least need to perform another aggregate function asides from SUM
+ */
 
 
