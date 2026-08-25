@@ -149,6 +149,7 @@ GROUP BY DATE_FORMAT(transaction_time, '%M %Y'), merchant_category;
 CALL total_spent_category_monthly(1);
 
 -- I want to join the tables of transactions and spending limit per customer so it's an easy comparison of what they've spent vs budgeted
+
 -- The below shows the full tables combined, but I only want to display necessary information.
  
 SELECT * FROM transactions INNER JOIN spending_limits
@@ -169,8 +170,10 @@ ALTER TABLE spending_limits
 MODIFY COLUMN spending_limit DECIMAL(10,2) NULL;
 
 -- it's still showing £94.50 as the spending limit in this joined table, but not when I select all spending limits for cmr 1 so it's a problem with my join.
+-- This is because of the inner join, some customers do not have spending limits so a left join is better here.
 
--- experimented with the left join and using clause adapted from MySQL manual and it shows null as it should do.
+-- experimented with the left join and using clause adapted from MySQL manual and it shows null as it should do because it shows everything from transactions even if it doesn't match a spending limit.
+-- I had to add merchant_category to the using clause so that it matches the spending limit to both the customer_id and merchant_category otherwise it just shows £94.50 for all.
 SELECT * FROM transactions LEFT JOIN spending_limits USING (merchant_category, customer_id)
 WHERE customer_id = 1
 ORDER BY transaction_time DESC;
