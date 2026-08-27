@@ -288,3 +288,5 @@ ADD CONSTRAINT chk_valid_payment CHECK(transaction_amount >= 0);
 INSERT INTO transactions(customer_id, merchant_name, merchant_category, transaction_amount) VALUES
 (1, 'Spotify', 'Entertainment', -0.01);
 -- constraint working
+
+
