@@ -18,7 +18,7 @@ Your config file knows to get your sensitive credentials from this file
 
 In **config.py**
 Under `if __name__ == "__main__":`
-Run create_db().
+Run `create_db()`.
 Once database is created you can uncomment out the database key in **config.py**, comment out `create_db()`, and uncomment the rest.
 
 Now your database is set up with tables filled in
@@ -27,16 +27,16 @@ Now your database is set up with tables filled in
 
 Run the game and type:
 
-**see recipes*: This will show you all the potion recipes available and the items needed against the items you have.
+**see recipes**: This will show you all the potion recipes available and the items needed against the items you have.
 
-**show inventory": This will show you all the items in your inventory and quantities.
+**show inventory**: This will show you all the items in your inventory and quantities.
 
 **craft**: This will ask you which potion you want to craft, and will add it to your inventory if successful, and let you know if not.
 
 **leave**: This will exit the game.
 
 ## Requirements
-(Adapted from github.com)
+*Adapted from github.com*
 These are listed in requirements.txt
 
-Run pip install -r requirements.txt to install them
+Run `pip install -r requirements.txt` to install them
