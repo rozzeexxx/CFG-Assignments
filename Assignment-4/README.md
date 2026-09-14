@@ -39,4 +39,4 @@ Run the game and type:
 (Adapted from github.com)
 These are listed in requirements.txt
 
-Run pip-install -r requirements.txt to install them
+Run pip install -r requirements.txt to install them
