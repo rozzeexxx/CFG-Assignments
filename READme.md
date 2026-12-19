@@ -19,8 +19,6 @@ Merging and deploying to main branch
 ## Configuring my identity
 Firstly I configured Git with my username and email, however came across an error `fatal: not in a git directory`. I ran `git-config -l --show-origin` to show the origin and quickly realised it was because my Github account was created with my other email, so I correctly configured my identity with the right email after. Then I checked the configuration with `git config --list`.
 
-<img width="639" height="795" alt="Screenshot 2026-07-28 125934" src="https://github.com/user-attachments/assets/56322c14-8f95-4856-aaad-912e6a2d9a8b" />
-
 # Git workflow
 Once that was done I created an empty repository in the folder using `git init` and checked the status using `git status` where I came across some warnings.
 
